@@ -38,11 +38,15 @@ function adminAuth(req, res, next) {
   }
 
   const separator = credentials.indexOf(":");
+
+  if (separator < 0) {
+    return res.status(401).send("Acesso negado.");
+  }
+
   const username = credentials.slice(0, separator);
   const password = credentials.slice(separator + 1);
 
   if (
-    separator < 0 ||
     username !== ADMIN_USER ||
     password !== ADMIN_PASSWORD
   ) {
@@ -107,13 +111,11 @@ app.get("/convite/:code", (req, res) => {
 
 app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/admin", adminAuth, (req, res) => {
+app.get("/admin", (req, res) => {
   res.sendFile(
     path.join(__dirname, "public", "admin", "index.html")
   );
 });
-
-const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Remote Control ativo na porta ${PORT}`);
