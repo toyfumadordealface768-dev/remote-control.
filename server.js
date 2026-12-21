@@ -78,9 +78,7 @@ app.post("/api/admin/invites", (req, res) => {
 app.get("/api/admin/events", (req, res) => {
   const since = Number(req.query.since) || 0;
 
-  res.json(
-    events.filter(event => event.id > since)
-  );
+  res.json(events.filter(event => event.id > since));
 });
 
 app.get("/convite/:code", (req, res) => {
@@ -102,13 +100,17 @@ app.get("/convite/:code", (req, res) => {
     events = events.slice(-500);
   }
 
-  res.sendFile(path.join(__dirname, "public", "consentimento.html"));
+  res.sendFile(
+    path.join(__dirname, "public", "consentimento.html")
+  );
 });
 
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/admin", adminAuth, (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "admin", "index.html"));
+  res.sendFile(
+    path.join(__dirname, "public", "admin", "index.html")
+  );
 });
 
 app.listen(PORT, () => {
